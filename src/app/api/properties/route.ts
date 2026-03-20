@@ -38,7 +38,7 @@ export async function GET() {
         p.created_at,
         p.updated_at,
         COUNT(DISTINCT ms.id) as maintenance_count,
-        COUNT(DISTINCT pp.personnel_id) as personnel_count
+        COUNT(DISTINCT pp.user_id) as personnel_count
       FROM properties p
       LEFT JOIN maintenance_schedules ms ON p.id = ms.property_id
       LEFT JOIN personnel_properties pp ON p.id = pp.property_id

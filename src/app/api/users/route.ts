@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { sql } from '@/utils/neonClient';
 
-// GET /api/users - Fetch all personnel (legacy-compatible route name)
+// GET /api/users - Fetch all users/personnel (legacy-compatible route name)
 export async function GET() {
   try {
     if (!sql) {
@@ -13,7 +13,7 @@ export async function GET() {
 
     const personnel = await sql`
       SELECT id, name, email, role, location, shift, status, created_at, updated_at
-      FROM personnel
+      FROM users
       ORDER BY created_at DESC
     `;
 
@@ -38,7 +38,7 @@ export async function GET() {
   }
 }
 
-// POST /api/users - Create a new personnel record
+// POST /api/users - Create a new user/personnel record
 export async function POST(request: Request) {
   try {
     if (!sql) {
@@ -59,7 +59,7 @@ export async function POST(request: Request) {
     } = body;
 
     const result = await sql`
-      INSERT INTO personnel (name, email, role, location, shift, status)
+      INSERT INTO users (name, email, role, location, shift, status)
       VALUES (${name}, ${email}, ${role}, ${location}, ${shift}, ${status})
       RETURNING id, name, email, role, location, shift, status, created_at, updated_at
     `;
@@ -86,7 +86,7 @@ export async function POST(request: Request) {
   }
 }
 
-// PATCH /api/users?id=<id> - Update personnel
+// PATCH /api/users?id=<id> - Update user/personnel
 export async function PATCH(request: Request) {
   try {
     if (!sql) {
@@ -113,7 +113,7 @@ export async function PATCH(request: Request) {
     };
 
     await sql`
-      UPDATE personnel
+      UPDATE users
       SET
         name = COALESCE(${fields.name}, name),
         email = COALESCE(${fields.email}, email),
@@ -127,7 +127,7 @@ export async function PATCH(request: Request) {
 
     const updated = await sql`
       SELECT id, name, email, role, location, shift, status, created_at, updated_at
-      FROM personnel
+      FROM users
       WHERE id = ${id}
     `;
 
@@ -155,7 +155,7 @@ export async function PATCH(request: Request) {
   }
 }
 
-// DELETE /api/users?id=<id> - Delete personnel
+// DELETE /api/users?id=<id> - Delete user/personnel
 export async function DELETE(request: Request) {
   try {
     if (!sql) {
@@ -171,7 +171,7 @@ export async function DELETE(request: Request) {
       return NextResponse.json({ error: 'Missing id' }, { status: 400 });
     }
 
-    await sql`DELETE FROM personnel WHERE id = ${id}`;
+    await sql`DELETE FROM users WHERE id = ${id}`;
 
     return NextResponse.json({ success: true });
   } catch (error) {
