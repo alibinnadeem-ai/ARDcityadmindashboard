@@ -1,6 +1,6 @@
-# ARD City Admin Dashboard - Next.js
+# Stratum Admin Dashboard - Next.js
 
-Admin Dashboard for ARD City Management built with Next.js, TypeScript, Tailwind CSS, and NeonDB.
+Admin Dashboard for Stratum Management built with Next.js, TypeScript, Tailwind CSS, and NeonDB.
 
 ## Getting Started
 
@@ -115,4 +115,4 @@ Refer to the `types/index.ts` file for the data structure.
 
 ## License
 
-Private - ARD City Management
+Private - Stratum Management

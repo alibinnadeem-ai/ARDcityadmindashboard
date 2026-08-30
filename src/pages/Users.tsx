@@ -572,7 +572,7 @@ export default function Users() {
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Email (optional)</label>
-                <input value={empEmail} onChange={(e) => setEmpEmail(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded" placeholder="e.g., ahmed.ali@ardcity.com" />
+                <input value={empEmail} onChange={(e) => setEmpEmail(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded" placeholder="e.g., ahmed.ali@stratum.com" />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>

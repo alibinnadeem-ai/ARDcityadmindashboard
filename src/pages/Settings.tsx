@@ -8,7 +8,7 @@ export default function Settings() {
   const [activeTab, setActiveTab] = useState('general');
   const [settings, setSettings] = useState({
     // General Settings
-    companyName: 'ARD City Construction',
+    companyName: 'Stratum Construction',
     timezone: 'Asia/Karachi',
     language: 'English',
     currency: 'PKR',
@@ -56,7 +56,7 @@ export default function Settings() {
     if (confirm('Are you sure you want to reset all settings to default?')) {
       // Reset to default values
       setSettings({
-        companyName: 'ARD City Construction',
+        companyName: 'Stratum Construction',
         timezone: 'Asia/Karachi',
         language: 'English',
         currency: 'PKR',
@@ -95,7 +95,7 @@ export default function Settings() {
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-gray-900">Settings</h1>
         <p className="mt-2 text-sm text-gray-600">
-          Manage your ARD City Admin Dashboard preferences and configurations.
+          Manage your Stratum Admin Dashboard preferences and configurations.
         </p>
       </div>
 

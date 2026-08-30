@@ -591,6 +591,6 @@ WHERE NOT EXISTS (SELECT 1 FROM system_settings WHERE setting_key = 'working_hou
 
 -- Insert admin user (Only if no users exist)
 INSERT INTO users (email, password_hash, full_name, role, is_active)
-SELECT 'admin@ardcity.pk', '$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5GyYPq/gkmGru', 'System Administrator', 'admin', true
+SELECT 'admin@stratum.pk', '$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5GyYPq/gkmGru', 'System Administrator', 'admin', true
 WHERE NOT EXISTS (SELECT 1 FROM users);
 

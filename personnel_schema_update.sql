@@ -77,21 +77,21 @@ CREATE TRIGGER trigger_update_personnel_properties_timestamp
 
 -- Insert Personnel Data
 INSERT INTO personnel (name, role, phone, email, department, shift, status, specialization, experience_years, location) VALUES
-  ('Ahmed Khan', 'Electrician', '+92-300-1234567', 'ahmed.khan@ardcity.com', 'Maintenance', 'Morning', 'active', 'Electrical Systems, Power Distribution', 8, 'ARD City Plaza'),
-  ('Hassan Ali', 'Electrician', '+92-301-2345678', 'hassan.ali@ardcity.com', 'Maintenance', 'Evening', 'active', 'Lighting Systems, Wiring', 5, 'Faisalabad Office'),
-  ('Bilal Ahmad', 'Car Maintenance', '+92-302-3456789', 'bilal.ahmad@ardcity.com', 'Transportation', 'Morning', 'active', 'Automotive Repair, Vehicle Inspection', 10, 'ARD City Plaza'),
-  ('Usman Tariq', 'Car Maintenance', '+92-303-4567890', 'usman.tariq@ardcity.com', 'Transportation', 'Morning', 'active', 'Mechanical Systems, Car Diagnostics', 7, 'Faisalabad Office'),
-  ('Zain Malik', 'IT Support', '+92-304-5678901', 'zain.malik@ardcity.com', 'IT', 'Morning', 'active', 'Network Administration, Hardware Support', 6, 'ARD City Plaza'),
-  ('Imran Sheikh', 'IT Support', '+92-305-6789012', 'imran.sheikh@ardcity.com', 'IT', 'Evening', 'active', 'Software Support, System Maintenance', 4, 'ARD City Plaza'),
-  ('Fatima Noor', 'HR', '+92-306-7890123', 'fatima.noor@ardcity.com', 'Human Resources', 'Morning', 'active', 'Employee Relations, Compliance', 12, 'ARD City Plaza'),
-  ('Ayesha Saleem', 'HR', '+92-307-8901234', 'ayesha.saleem@ardcity.com', 'Human Resources', 'Morning', 'active', 'Recruitment, Training & Development', 9, 'ARD City Plaza'),
-  ('Rashid Mahmood', 'Maintenance', '+92-308-9012345', 'rashid.mahmood@ardcity.com', 'Maintenance', 'Morning', 'active', 'General Maintenance, Facility Management', 15, 'ARD City Plaza'),
-  ('Kamran Javed', 'Maintenance', '+92-309-0123456', 'kamran.javed@ardcity.com', 'Maintenance', 'Evening', 'active', 'Building Systems, Preventive Maintenance', 11, 'Faisalabad Office'),
-  ('Saad Iqbal', 'Plumber', '+92-310-1234567', 'saad.iqbal@ardcity.com', 'Maintenance', 'Morning', 'active', 'Plumbing Systems, Water Supply', 9, 'ARD City Plaza'),
-  ('Farhan Raza', 'HVAC Technician', '+92-311-2345678', 'farhan.raza@ardcity.com', 'Maintenance', 'Morning', 'active', 'HVAC Systems, Climate Control', 7, 'ARD City Plaza'),
-  ('Naveed Ahmed', 'Security Manager', '+92-312-3456789', 'naveed.ahmed@ardcity.com', 'Security', 'Night', 'active', 'Security Operations, Access Control', 13, 'ARD City Plaza'),
-  ('Waqas Hussain', 'Facility Manager', '+92-313-4567890', 'waqas.hussain@ardcity.com', 'Operations', 'Morning', 'active', 'Facility Planning, Vendor Management', 16, 'ARD City Plaza'),
-  ('Tariq Aziz', 'Carpenter', '+92-314-5678901', 'tariq.aziz@ardcity.com', 'Maintenance', 'Morning', 'active', 'Woodwork, Furniture Repair', 10, 'Faisalabad Office')
+  ('Ahmed Khan', 'Electrician', '+92-300-1234567', 'ahmed.khan@stratum.com', 'Maintenance', 'Morning', 'active', 'Electrical Systems, Power Distribution', 8, 'Stratum Plaza'),
+  ('Hassan Ali', 'Electrician', '+92-301-2345678', 'hassan.ali@stratum.com', 'Maintenance', 'Evening', 'active', 'Lighting Systems, Wiring', 5, 'Faisalabad Office'),
+  ('Bilal Ahmad', 'Car Maintenance', '+92-302-3456789', 'bilal.ahmad@stratum.com', 'Transportation', 'Morning', 'active', 'Automotive Repair, Vehicle Inspection', 10, 'Stratum Plaza'),
+  ('Usman Tariq', 'Car Maintenance', '+92-303-4567890', 'usman.tariq@stratum.com', 'Transportation', 'Morning', 'active', 'Mechanical Systems, Car Diagnostics', 7, 'Faisalabad Office'),
+  ('Zain Malik', 'IT Support', '+92-304-5678901', 'zain.malik@stratum.com', 'IT', 'Morning', 'active', 'Network Administration, Hardware Support', 6, 'Stratum Plaza'),
+  ('Imran Sheikh', 'IT Support', '+92-305-6789012', 'imran.sheikh@stratum.com', 'IT', 'Evening', 'active', 'Software Support, System Maintenance', 4, 'Stratum Plaza'),
+  ('Fatima Noor', 'HR', '+92-306-7890123', 'fatima.noor@stratum.com', 'Human Resources', 'Morning', 'active', 'Employee Relations, Compliance', 12, 'Stratum Plaza'),
+  ('Ayesha Saleem', 'HR', '+92-307-8901234', 'ayesha.saleem@stratum.com', 'Human Resources', 'Morning', 'active', 'Recruitment, Training & Development', 9, 'Stratum Plaza'),
+  ('Rashid Mahmood', 'Maintenance', '+92-308-9012345', 'rashid.mahmood@stratum.com', 'Maintenance', 'Morning', 'active', 'General Maintenance, Facility Management', 15, 'Stratum Plaza'),
+  ('Kamran Javed', 'Maintenance', '+92-309-0123456', 'kamran.javed@stratum.com', 'Maintenance', 'Evening', 'active', 'Building Systems, Preventive Maintenance', 11, 'Faisalabad Office'),
+  ('Saad Iqbal', 'Plumber', '+92-310-1234567', 'saad.iqbal@stratum.com', 'Maintenance', 'Morning', 'active', 'Plumbing Systems, Water Supply', 9, 'Stratum Plaza'),
+  ('Farhan Raza', 'HVAC Technician', '+92-311-2345678', 'farhan.raza@stratum.com', 'Maintenance', 'Morning', 'active', 'HVAC Systems, Climate Control', 7, 'Stratum Plaza'),
+  ('Naveed Ahmed', 'Security Manager', '+92-312-3456789', 'naveed.ahmed@stratum.com', 'Security', 'Night', 'active', 'Security Operations, Access Control', 13, 'Stratum Plaza'),
+  ('Waqas Hussain', 'Facility Manager', '+92-313-4567890', 'waqas.hussain@stratum.com', 'Operations', 'Morning', 'active', 'Facility Planning, Vendor Management', 16, 'Stratum Plaza'),
+  ('Tariq Aziz', 'Carpenter', '+92-314-5678901', 'tariq.aziz@stratum.com', 'Maintenance', 'Morning', 'active', 'Woodwork, Furniture Repair', 10, 'Faisalabad Office')
 ON CONFLICT (email) DO NOTHING;
 
 -- =====================================================
@@ -99,7 +99,7 @@ ON CONFLICT (email) DO NOTHING;
 -- =====================================================
 -- Create sample properties if they don't exist
 INSERT INTO properties (id, name, location, description) VALUES
-  (1, 'ARD City Plaza', 'Main Boulevard, Faisalabad', 'Commercial property - main plaza'),
+  (1, 'Stratum Plaza', 'Main Boulevard, Faisalabad', 'Commercial property - main plaza'),
   (2, 'Faisalabad Office', 'Canal Road, Faisalabad', 'Office building'),
   (3, 'Residential Units', 'Satellite Town, Faisalabad', 'Residential units complex')
 ON CONFLICT (id) DO NOTHING;
@@ -115,7 +115,7 @@ SELECT setval('properties_id_seq', (SELECT MAX(id) FROM properties));
 
 -- Electricians assigned to properties
 INSERT INTO personnel_properties (personnel_id, property_id, is_primary, notes) VALUES
-  (1, 1, TRUE, 'Primary electrician for ARD City Plaza'),
+  (1, 1, TRUE, 'Primary electrician for Stratum Plaza'),
   (1, 2, FALSE, 'Backup support for Faisalabad Office'),
   (2, 2, TRUE, 'Primary electrician for Faisalabad Office'),
   (2, 3, FALSE, 'Backup support for residential units')
@@ -123,33 +123,33 @@ ON CONFLICT (personnel_id, property_id) DO NOTHING;
 
 -- Car Maintenance assigned to properties
 INSERT INTO personnel_properties (personnel_id, property_id, is_primary, notes) VALUES
-  (3, 1, TRUE, 'Primary car maintenance for ARD City Plaza fleet'),
+  (3, 1, TRUE, 'Primary car maintenance for Stratum Plaza fleet'),
   (4, 2, TRUE, 'Primary car maintenance for Faisalabad Office fleet')
 ON CONFLICT (personnel_id, property_id) DO NOTHING;
 
 -- IT Support assigned to properties
 INSERT INTO personnel_properties (personnel_id, property_id, is_primary, notes) VALUES
-  (5, 1, TRUE, 'Primary IT support for ARD City Plaza'),
+  (5, 1, TRUE, 'Primary IT support for Stratum Plaza'),
   (5, 2, FALSE, 'Remote IT support for Faisalabad Office'),
-  (6, 1, FALSE, 'Evening shift IT support for ARD City Plaza')
+  (6, 1, FALSE, 'Evening shift IT support for Stratum Plaza')
 ON CONFLICT (personnel_id, property_id) DO NOTHING;
 
 -- HR assigned to all properties (corporate-wide)
 INSERT INTO personnel_properties (personnel_id, property_id, is_primary, notes) VALUES
-  (7, 1, TRUE, 'HR Manager for ARD City Plaza'),
+  (7, 1, TRUE, 'HR Manager for Stratum Plaza'),
   (7, 2, TRUE, 'HR Manager for Faisalabad Office'),
-  (8, 1, FALSE, 'HR Coordinator for ARD City Plaza'),
+  (8, 1, FALSE, 'HR Coordinator for Stratum Plaza'),
   (8, 2, FALSE, 'HR Coordinator for Faisalabad Office')
 ON CONFLICT (personnel_id, property_id) DO NOTHING;
 
 -- Maintenance staff assigned to properties
 INSERT INTO personnel_properties (personnel_id, property_id, is_primary, notes) VALUES
-  (9, 1, TRUE, 'General maintenance supervisor for ARD City Plaza'),
+  (9, 1, TRUE, 'General maintenance supervisor for Stratum Plaza'),
   (10, 2, TRUE, 'General maintenance supervisor for Faisalabad Office'),
-  (11, 1, TRUE, 'Primary plumber for ARD City Plaza'),
-  (12, 1, TRUE, 'Primary HVAC technician for ARD City Plaza'),
-  (13, 1, TRUE, 'Security manager for ARD City Plaza'),
-  (14, 1, TRUE, 'Facility manager for ARD City Plaza'),
+  (11, 1, TRUE, 'Primary plumber for Stratum Plaza'),
+  (12, 1, TRUE, 'Primary HVAC technician for Stratum Plaza'),
+  (13, 1, TRUE, 'Security manager for Stratum Plaza'),
+  (14, 1, TRUE, 'Facility manager for Stratum Plaza'),
   (15, 2, TRUE, 'Primary carpenter for Faisalabad Office')
 ON CONFLICT (personnel_id, property_id) DO NOTHING;
 

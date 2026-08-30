@@ -2,7 +2,7 @@
 
 ## What Changed
 
-Your ARD City Admin Dashboard is now **100% database-driven** using NeonDB (PostgreSQL).
+Your Stratum Admin Dashboard is now **100% database-driven** using NeonDB (PostgreSQL).
 
 ## API Routes Created
 
@@ -70,7 +70,7 @@ The main data hook has been completely rewritten:
 ```typescript
 const [projects, setProjects] = useState<Project[]>([
   { id: 1, name: 'Kharian Megaproject', ... },
-  { id: 2, name: 'ARD City Phase 2', ... },
+  { id: 2, name: 'Stratum Phase 2', ... },
 ]);
 ```
 

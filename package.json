@@ -1,7 +1,7 @@
 {
-  "name": "ard-city-admin-dashboard",
+  "name": "stratum-admin-dashboard",
   "version": "1.0.0",
-  "description": "Admin Dashboard for ARD City Management",
+  "description": "Admin Dashboard for Stratum Management",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -9,11 +9,14 @@
     "start": "next start",
     "lint": "next lint",
     "db:init:fresh": "node scripts/init-fresh-db.mjs",
+    "db:seed:admins": "node scripts/seed-admins.mjs",
     "dev:all": "npm run dev"
   },
   "dependencies": {
     "@neondatabase/serverless": "^0.9.5",
+    "bcryptjs": "^3.0.3",
     "clsx": "^2.0.0",
+    "jose": "^6.2.10",
     "lucide-react": "^0.294.0",
     "next": "^14.1.0",
     "react": "^18.2.0",
@@ -22,6 +25,7 @@
     "tailwind-merge": "^2.0.0"
   },
   "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
     "@types/node": "^20.10.0",
     "@types/react": "^18.2.37",
     "@types/react-dom": "^18.2.15",

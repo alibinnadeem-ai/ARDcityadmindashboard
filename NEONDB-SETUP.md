@@ -1,6 +1,6 @@
 # NeonDB Setup Guide
 
-This guide will help you set up NeonDB (Serverless Postgres) for your ARD City Admin Dashboard.
+This guide will help you set up NeonDB (Serverless Postgres) for your Stratum Admin Dashboard.
 
 ## Why NeonDB?
 

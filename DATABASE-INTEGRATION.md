@@ -2,7 +2,7 @@
 
 ## Overview
 
-This guide explains how to integrate the ARD City Admin Dashboard with NeonDB, replacing all hardcoded data with database-driven content.
+This guide explains how to integrate the Stratum Admin Dashboard with NeonDB, replacing all hardcoded data with database-driven content.
 
 ## Database Schema
 

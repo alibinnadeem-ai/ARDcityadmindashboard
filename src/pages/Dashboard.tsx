@@ -164,7 +164,7 @@ export default function Dashboard() {
     <div>
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900">ARD City Admin Dashboard</h1>
+        <h1 className="text-3xl font-bold text-gray-900">Stratum Admin Dashboard</h1>
         <p className="mt-2 text-sm text-gray-600">
           Welcome to your comprehensive project management system
         </p>

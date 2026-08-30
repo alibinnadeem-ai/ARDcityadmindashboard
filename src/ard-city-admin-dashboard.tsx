@@ -28,7 +28,7 @@ const ARDCityAdmin = () => {
 
   const [projects, setProjects] = useState([
     { id: 1, name: 'Kharian Megaproject', status: 'Active', progress: 67, client: 'RUDA', manager: 'Ali Ahmed', team: 15 },
-    { id: 2, name: 'ARD City Phase 2', status: 'Active', progress: 45, client: 'Direct', manager: 'Sara Khan', team: 22 },
+    { id: 2, name: 'Stratum Phase 2', status: 'Active', progress: 45, client: 'Direct', manager: 'Sara Khan', team: 22 },
     { id: 3, name: 'Smart Villas Complex', status: 'Planning', progress: 12, client: 'RDA Investors', manager: 'Usman Tariq', team: 8 },
   ]);
 
@@ -41,13 +41,13 @@ const ARDCityAdmin = () => {
 
   const [communications, setCommunications] = useState([
     { id: 1, project: 'Kharian Megaproject', user: 'Ali Ahmed', message: 'Foundation work completed for Block A', time: '2 hours ago', unread: 3 },
-    { id: 2, project: 'ARD City Phase 2', user: 'Sara Khan', message: 'Client inspection scheduled for tomorrow', time: '4 hours ago', unread: 0 },
+    { id: 2, project: 'Stratum Phase 2', user: 'Sara Khan', message: 'Client inspection scheduled for tomorrow', time: '4 hours ago', unread: 0 },
     { id: 3, project: 'Smart Villas Complex', user: 'Usman Tariq', message: 'Blueprint revisions uploaded', time: '5 hours ago', unread: 1 },
   ]);
 
   const [photoLogs, setPhotoLogs] = useState([
     { id: 1, project: 'Kharian Megaproject', location: 'Block A - Foundation', photos: 12, uploadedBy: 'Ali Ahmed', time: '10:30 AM', tags: ['progress', 'foundation'] },
-    { id: 2, project: 'ARD City Phase 2', location: 'Main Entrance', photos: 8, uploadedBy: 'Site Engineer', time: '11:45 AM', tags: ['inspection', 'entrance'] },
+    { id: 2, project: 'Stratum Phase 2', location: 'Main Entrance', photos: 8, uploadedBy: 'Site Engineer', time: '11:45 AM', tags: ['inspection', 'entrance'] },
     { id: 3, project: 'Smart Villas Complex', location: 'Plot 23-A', photos: 15, uploadedBy: 'Contractor', time: '2:15 PM', tags: ['excavation', 'before'] },
   ]);
 
@@ -55,12 +55,12 @@ const ARDCityAdmin = () => {
     { id: 1, title: 'Q4 Budget Approval', assignee: 'Finance Team', project: 'HQ Operations', priority: 'High', due: '2025-10-03', status: 'Pending', completion: 0 },
     { id: 2, title: 'HVAC Maintenance', assignee: 'Ahmad Raza', project: 'HQ Operations', priority: 'Medium', due: '2025-10-02', status: 'In Progress', completion: 60 },
     { id: 3, title: 'Foundation Inspection', assignee: 'Ali Ahmed', project: 'Kharian Megaproject', priority: 'High', due: '2025-10-01', status: 'Completed', completion: 100 },
-    { id: 4, title: 'Client Presentation Prep', assignee: 'Sara Khan', project: 'ARD City Phase 2', priority: 'High', due: '2025-10-02', status: 'In Progress', completion: 75 },
+    { id: 4, title: 'Client Presentation Prep', assignee: 'Sara Khan', project: 'Stratum Phase 2', priority: 'High', due: '2025-10-02', status: 'In Progress', completion: 75 },
   ]);
 
   const [payments, setPayments] = useState([
     { id: 1, vendor: 'ABC Construction', amount: 2500000, type: 'Payable', due: '2025-10-05', status: 'Pending', project: 'Kharian Megaproject' },
-    { id: 2, vendor: 'Client - Plot A-123', amount: 3000000, type: 'Receivable', due: '2025-10-02', status: 'Confirmed', project: 'ARD City Phase 2' },
+    { id: 2, vendor: 'Client - Plot A-123', amount: 3000000, type: 'Receivable', due: '2025-10-02', status: 'Confirmed', project: 'Stratum Phase 2' },
     { id: 3, vendor: 'Tech Solutions Ltd', amount: 450000, type: 'Payable', due: '2025-10-03', status: 'Approved', project: 'HQ Operations' },
   ]);
 
@@ -73,12 +73,12 @@ const ARDCityAdmin = () => {
   const [reports, setReports] = useState([
     { id: 1, type: 'Daily Progress', project: 'Kharian Megaproject', date: '2025-10-01', status: 'Generated', downloads: 5 },
     { id: 2, type: 'Financial Summary', project: 'All Projects', date: '2025-09-30', status: 'Generated', downloads: 12 },
-    { id: 3, type: 'Client Dashboard', project: 'ARD City Phase 2', date: '2025-10-01', status: 'Pending', downloads: 0 },
+    { id: 3, type: 'Client Dashboard', project: 'Stratum Phase 2', date: '2025-10-01', status: 'Pending', downloads: 0 },
   ]);
 
   const [clientAccess, setClientAccess] = useState([
     { id: 1, client: 'RUDA', project: 'Kharian Megaproject', lastLogin: '2 hours ago', reportsViewed: 12, comments: 5, notificationsEnabled: true, status: 'Active' },
-    { id: 2, client: 'Direct', project: 'ARD City Phase 2', lastLogin: '5 hours ago', reportsViewed: 8, comments: 2, notificationsEnabled: true, status: 'Active' },
+    { id: 2, client: 'Direct', project: 'Stratum Phase 2', lastLogin: '5 hours ago', reportsViewed: 8, comments: 2, notificationsEnabled: true, status: 'Active' },
     { id: 3, client: 'RDA Investors', project: 'Smart Villas Complex', lastLogin: '1 day ago', reportsViewed: 3, comments: 0, notificationsEnabled: false, status: 'Active' },
   ]);
 
@@ -1510,7 +1510,7 @@ const ARDCityAdmin = () => {
       <div className="mb-6">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-2">
           <div>
-            <h1 className="text-2xl md:text-3xl font-bold text-gray-900">ARD City HQ</h1>
+            <h1 className="text-2xl md:text-3xl font-bold text-gray-900">Stratum HQ</h1>
             <p className="text-gray-600 text-sm md:text-base">Complete Administrative Platform</p>
           </div>
           <div className="flex items-center gap-3">

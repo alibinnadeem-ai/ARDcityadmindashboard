@@ -1,4 +1,4 @@
--- ARD City Admin Dashboard - NeonDB Schema
+-- Stratum Admin Dashboard - NeonDB Schema
 -- Run this in your Neon SQL Editor: https://console.neon.tech
 -- This schema includes all tables needed to replace hardcoded data
 
@@ -15,6 +15,19 @@ CREATE TABLE IF NOT EXISTS users (
   location VARCHAR(255),
   shift VARCHAR(100),
   status VARCHAR(50),
+  last_login TIMESTAMP,
+  created_at TIMESTAMP DEFAULT NOW(),
+  updated_at TIMESTAMP DEFAULT NOW()
+);
+
+-- Admin Users Table (dashboard login accounts)
+CREATE TABLE IF NOT EXISTS admin_users (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  email VARCHAR(255) UNIQUE NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  role VARCHAR(50) NOT NULL DEFAULT 'admin',
+  is_active BOOLEAN DEFAULT TRUE,
   last_login TIMESTAMP,
   created_at TIMESTAMP DEFAULT NOW(),
   updated_at TIMESTAMP DEFAULT NOW()
@@ -254,6 +267,7 @@ CREATE INDEX IF NOT EXISTS idx_vendors_name ON vendors(name);
 CREATE INDEX IF NOT EXISTS idx_vendors_category ON vendors(category);
 CREATE INDEX IF NOT EXISTS idx_reports_project ON reports(project);
 CREATE INDEX IF NOT EXISTS idx_client_access_client ON client_access(client);
+CREATE INDEX IF NOT EXISTS idx_admin_users_email ON admin_users(email);
 
 -- ============================================
 -- TRIGGERS FOR AUTO-UPDATE
@@ -270,6 +284,9 @@ $$ language 'plpgsql';
 
 -- Add triggers to auto-update updated_at column
 CREATE TRIGGER update_users_updated_at BEFORE UPDATE ON users
+    FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
+CREATE TRIGGER update_admin_users_updated_at BEFORE UPDATE ON admin_users
     FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 
 CREATE TRIGGER update_projects_updated_at BEFORE UPDATE ON projects
@@ -322,18 +339,18 @@ INSERT INTO dashboard_stats (
 -- Projects
 INSERT INTO projects (name, status, progress, client, manager, team) VALUES
   ('Kharian Megaproject', 'Active', 67, 'RUDA', 'Ali Ahmed', 15),
-  ('ARD City Phase 2', 'Active', 45, 'Direct', 'Sara Khan', 22),
+  ('Stratum Phase 2', 'Active', 45, 'Direct', 'Sara Khan', 22),
   ('Smart Villas Complex', 'Planning', 12, 'RDA Investors', 'Usman Tariq', 8);
 
 -- Users/Employees (including staff from shifts)
 INSERT INTO users (name, email, role, location, shift, status) VALUES
-  ('Ahmed Ali', 'ahmed.ali@ardcity.com', 'Security', 'Main Gate', 'Night (8PM-8AM)', 'active'),
-  ('Fatima Khan', 'fatima.khan@ardcity.com', 'Admin', 'HQ Office', 'Day (9AM-5PM)', 'active'),
-  ('Bilal Raza', 'bilal.raza@ardcity.com', 'Site Supervisor', 'Kharian', 'Day (8AM-6PM)', 'active'),
-  ('Ayesha Malik', 'ayesha.malik@ardcity.com', 'HR Coordinator', 'HQ Office', 'Day (9AM-5PM)', 'active'),
-  ('Ali Ahmed', 'ali.ahmed@ardcity.com', 'Site Manager', 'Kharian', 'Day (9AM-6PM)', 'active'),
-  ('Sara Khan', 'sara.khan@ardcity.com', 'Project Manager', 'Phase 2', 'Day (9AM-6PM)', 'active'),
-  ('Usman Tariq', 'usman.tariq@ardcity.com', 'Planning Manager', 'HQ Office', 'Day (9AM-5PM)', 'active')
+  ('Ahmed Ali', 'ahmed.ali@stratum.com', 'Security', 'Main Gate', 'Night (8PM-8AM)', 'active'),
+  ('Fatima Khan', 'fatima.khan@stratum.com', 'Admin', 'HQ Office', 'Day (9AM-5PM)', 'active'),
+  ('Bilal Raza', 'bilal.raza@stratum.com', 'Site Supervisor', 'Kharian', 'Day (8AM-6PM)', 'active'),
+  ('Ayesha Malik', 'ayesha.malik@stratum.com', 'HR Coordinator', 'HQ Office', 'Day (9AM-5PM)', 'active'),
+  ('Ali Ahmed', 'ali.ahmed@stratum.com', 'Site Manager', 'Kharian', 'Day (9AM-6PM)', 'active'),
+  ('Sara Khan', 'sara.khan@stratum.com', 'Project Manager', 'Phase 2', 'Day (9AM-6PM)', 'active'),
+  ('Usman Tariq', 'usman.tariq@stratum.com', 'Planning Manager', 'HQ Office', 'Day (9AM-5PM)', 'active')
 ON CONFLICT (email) DO NOTHING;
 
 -- Shifts (current staff on duty)
@@ -346,13 +363,13 @@ INSERT INTO shifts (employee, role, shift, status, location) VALUES
 -- Communications
 INSERT INTO communications (project, user_name, message, time, unread) VALUES
   ('Kharian Megaproject', 'Ali Ahmed', 'Foundation work completed for Block A', '2 hours ago', 3),
-  ('ARD City Phase 2', 'Sara Khan', 'Client inspection scheduled for tomorrow', '4 hours ago', 0),
+  ('Stratum Phase 2', 'Sara Khan', 'Client inspection scheduled for tomorrow', '4 hours ago', 0),
   ('Smart Villas Complex', 'Usman Tariq', 'Blueprint revisions uploaded', '5 hours ago', 1);
 
 -- Photo Logs
 INSERT INTO photo_logs (project, location, photos, uploaded_by, time, tags) VALUES
   ('Kharian Megaproject', 'Block A - Foundation', 12, 'Ali Ahmed', '10:30 AM', ARRAY['progress', 'foundation']),
-  ('ARD City Phase 2', 'Main Entrance', 8, 'Site Engineer', '11:45 AM', ARRAY['inspection', 'entrance']),
+  ('Stratum Phase 2', 'Main Entrance', 8, 'Site Engineer', '11:45 AM', ARRAY['inspection', 'entrance']),
   ('Smart Villas Complex', 'Plot 23-A', 15, 'Contractor', '2:15 PM', ARRAY['excavation', 'before']);
 
 -- Tasks
@@ -360,12 +377,12 @@ INSERT INTO tasks (title, assignee, project, priority, due, status, completion) 
   ('Q4 Budget Approval', 'Finance Team', 'HQ Operations', 'High', '2025-10-03', 'Pending', 0),
   ('HVAC Maintenance', 'Ahmad Raza', 'HQ Operations', 'Medium', '2025-10-02', 'In Progress', 60),
   ('Foundation Inspection', 'Ali Ahmed', 'Kharian Megaproject', 'High', '2025-10-01', 'Completed', 100),
-  ('Client Presentation Prep', 'Sara Khan', 'ARD City Phase 2', 'High', '2025-10-02', 'In Progress', 75);
+  ('Client Presentation Prep', 'Sara Khan', 'Stratum Phase 2', 'High', '2025-10-02', 'In Progress', 75);
 
 -- Payments
 INSERT INTO payments (vendor, amount, type, due, status, project) VALUES
   ('ABC Construction', 2500000, 'Payable', '2025-10-05', 'Pending', 'Kharian Megaproject'),
-  ('Client - Plot A-123', 3000000, 'Receivable', '2025-10-02', 'Confirmed', 'ARD City Phase 2'),
+  ('Client - Plot A-123', 3000000, 'Receivable', '2025-10-02', 'Confirmed', 'Stratum Phase 2'),
   ('Tech Solutions Ltd', 450000, 'Payable', '2025-10-03', 'Approved', 'HQ Operations');
 
 -- Vendors
@@ -379,12 +396,12 @@ ON CONFLICT (name) DO NOTHING;
 INSERT INTO reports (type, project, date, status, downloads) VALUES
   ('Daily Progress', 'Kharian Megaproject', '2025-10-01', 'Generated', 5),
   ('Financial Summary', 'All Projects', '2025-09-30', 'Generated', 12),
-  ('Client Dashboard', 'ARD City Phase 2', '2025-10-01', 'Pending', 0);
+  ('Client Dashboard', 'Stratum Phase 2', '2025-10-01', 'Pending', 0);
 
 -- Client Access
 INSERT INTO client_access (client, project, last_login, reports_viewed, comments, notifications_enabled, status) VALUES
   ('RUDA', 'Kharian Megaproject', '2 hours ago', 12, 5, TRUE, 'Active'),
-  ('Direct', 'ARD City Phase 2', '5 hours ago', 8, 2, TRUE, 'Active'),
+  ('Direct', 'Stratum Phase 2', '5 hours ago', 8, 2, TRUE, 'Active'),
   ('RDA Investors', 'Smart Villas Complex', '1 day ago', 3, 0, FALSE, 'Active');
 
 -- ============================================
@@ -554,13 +571,13 @@ ON CONFLICT DO NOTHING;
 
 -- Insert default personnel (if not exists)
 INSERT INTO users (name, email, role, location, status) VALUES
-('Muzzamil', 'muzzamil@ardcity.com', 'Electrician', 'Lahore', 'Active'),
-('Sajawal', 'sajawal@ardcity.com', 'Electrician', 'Lahore', 'Active'),
-('Naveed', 'naveed@ardcity.com', 'Car Maintenance', 'Lahore', 'Active'),
-('Allah Ditta', 'allahdditta@ardcity.com', 'Car Maintenance', 'Lahore', 'Active'),
-('Abdul Rehman', 'abdulrehman@ardcity.com', 'IT Support', 'Islamabad', 'Active'),
-('Momin', 'momin@ardcity.com', 'IT Support', 'Lahore', 'Active'),
-('Irfan', 'irfan@ardcity.com', 'IT Support', 'Lahore', 'Active')
+('Muzzamil', 'muzzamil@stratum.com', 'Electrician', 'Lahore', 'Active'),
+('Sajawal', 'sajawal@stratum.com', 'Electrician', 'Lahore', 'Active'),
+('Naveed', 'naveed@stratum.com', 'Car Maintenance', 'Lahore', 'Active'),
+('Allah Ditta', 'allahdditta@stratum.com', 'Car Maintenance', 'Lahore', 'Active'),
+('Abdul Rehman', 'abdulrehman@stratum.com', 'IT Support', 'Islamabad', 'Active'),
+('Momin', 'momin@stratum.com', 'IT Support', 'Lahore', 'Active'),
+('Irfan', 'irfan@stratum.com', 'IT Support', 'Lahore', 'Active')
 ON CONFLICT (email) DO NOTHING;
 
 -- Assign personnel to properties (Muzzamil -> Properties 1,2)

@@ -904,7 +904,7 @@ export default function Scheduler() {
                       value={personnelForm.email}
                       onChange={(e) => setPersonnelForm({ ...personnelForm, email: e.target.value })}
                       className="w-full border border-gray-300 rounded px-3 py-2"
-                      placeholder="name@ardcity.com"
+                      placeholder="name@stratum.com"
                     />
                   </div>
                   <div>
@@ -935,7 +935,7 @@ export default function Scheduler() {
                         value={personnelForm.location}
                         onChange={(e) => setPersonnelForm({ ...personnelForm, location: e.target.value })}
                         className="w-full border border-gray-300 rounded px-3 py-2"
-                        placeholder="ARD City Plaza"
+                        placeholder="Stratum Plaza"
                       />
                     </div>
                     <div>

@@ -30,7 +30,7 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }: SidebarProps) {
           />
           <div className="fixed inset-y-0 left-0 z-50 w-72 bg-white">
             <div className="flex h-16 items-center justify-between px-6">
-              <h1 className="text-xl font-bold text-gray-900">ARD City</h1>
+              <h1 className="text-xl font-bold text-gray-900">Stratum</h1>
               <button
                 type="button"
                 className="text-gray-400 hover:text-gray-600"
@@ -66,7 +66,7 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }: SidebarProps) {
       <div className="hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:w-72 lg:flex-col">
         <div className="flex grow flex-col gap-y-5 overflow-y-auto border-r border-gray-200 bg-white px-6 pb-4">
           <div className="flex h-16 shrink-0 items-center">
-            <h1 className="text-xl font-bold text-gray-900">ARD City Admin</h1>
+            <h1 className="text-xl font-bold text-gray-900">Stratum Admin</h1>
           </div>
           <nav className="flex flex-1 flex-col">
             <ul className="space-y-1">
