@@ -38,9 +38,9 @@ function generatePassword(length = 16) {
 }
 
 const ADMINS = [
-  { name: 'Ali', email: 'ali@stratum.pk' },
-  { name: 'Akif', email: 'akif@stratum.pk' },
-  { name: 'Hammad', email: 'hammad@stratum.pk' },
+  { name: 'Ali', email: 'ali@stratumelectric.com' },
+  { name: 'Akif', email: 'akif@stratumelectric.com' },
+  { name: 'Hammad', email: 'hammad@stratumelectric.com' },
 ];
 
 async function main() {

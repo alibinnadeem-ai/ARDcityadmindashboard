@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import ChangePasswordModal from './ChangePasswordModal';
 
 interface HeaderProps {
   setSidebarOpen: (open: boolean) => void;
@@ -17,6 +18,7 @@ export default function Header({ setSidebarOpen }: HeaderProps) {
   const router = useRouter();
   const [user, setUser] = useState<SessionUser | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [showChangePassword, setShowChangePassword] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -91,6 +93,16 @@ export default function Header({ setSidebarOpen }: HeaderProps) {
                 )}
                 <button
                   type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    setShowChangePassword(true);
+                  }}
+                  className="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50"
+                >
+                  Change password
+                </button>
+                <button
+                  type="button"
                   onClick={handleLogout}
                   className="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50"
                 >
@@ -101,6 +113,10 @@ export default function Header({ setSidebarOpen }: HeaderProps) {
           </div>
         </div>
       </div>
+
+      {showChangePassword && (
+        <ChangePasswordModal onClose={() => setShowChangePassword(false)} />
+      )}
     </div>
   );
 }
